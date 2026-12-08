@@ -1,0 +1,71 @@
+{
+  "all_la_eq_3": true,
+  "count": 5,
+  "items": [
+    {
+      "Delta": 4,
+      "E": 10,
+      "V": 5,
+      "forest_sizes": [
+        4,
+        4,
+        2
+      ],
+      "k": 3,
+      "lac_bound": 3,
+      "satisfies_lac": true
+    },
+    {
+      "Delta": 4,
+      "E": 12,
+      "V": 6,
+      "forest_sizes": [
+        5,
+        4,
+        3
+      ],
+      "k": 3,
+      "lac_bound": 3,
+      "satisfies_lac": true
+    },
+    {
+      "Delta": 4,
+      "E": 14,
+      "V": 7,
+      "forest_sizes": [
+        6,
+        6,
+        2
+      ],
+      "k": 3,
+      "lac_bound": 3,
+      "satisfies_lac": true
+    },
+    {
+      "Delta": 4,
+      "E": 16,
+      "V": 8,
+      "forest_sizes": [
+        5,
+        6,
+        5
+      ],
+      "k": 3,
+      "lac_bound": 3,
+      "satisfies_lac": true
+    },
+    {
+      "Delta": 4,
+      "E": 32,
+      "V": 16,
+      "forest_sizes": [
+        9,
+        12,
+        11
+      ],
+      "k": 3,
+      "lac_bound": 3,
+      "satisfies_lac": true
+    }
+  ]
+}

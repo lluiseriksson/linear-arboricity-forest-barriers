@@ -1,0 +1,69 @@
+{
+  "rows": [
+    {
+      "E": 1,
+      "V": 2,
+      "capacity": 1,
+      "forest_sizes": [
+        1
+      ],
+      "k": 1,
+      "slack": 0,
+      "t": 1
+    },
+    {
+      "E": 6,
+      "V": 4,
+      "capacity": 6,
+      "forest_sizes": [
+        3,
+        3
+      ],
+      "k": 2,
+      "slack": 0,
+      "t": 2
+    },
+    {
+      "E": 15,
+      "V": 6,
+      "capacity": 15,
+      "forest_sizes": [
+        5,
+        5,
+        5
+      ],
+      "k": 3,
+      "slack": 0,
+      "t": 3
+    },
+    {
+      "E": 28,
+      "V": 8,
+      "capacity": 28,
+      "forest_sizes": [
+        7,
+        7,
+        7,
+        7
+      ],
+      "k": 4,
+      "slack": 0,
+      "t": 4
+    },
+    {
+      "E": 45,
+      "V": 10,
+      "capacity": 45,
+      "forest_sizes": [
+        9,
+        9,
+        9,
+        9,
+        9
+      ],
+      "k": 5,
+      "slack": 0,
+      "t": 5
+    }
+  ]
+}

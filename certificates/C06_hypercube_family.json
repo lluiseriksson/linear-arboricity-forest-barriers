@@ -1,0 +1,55 @@
+{
+  "q1_to_q4": [
+    {
+      "Delta": 1,
+      "E": 1,
+      "V": 2,
+      "forest_sizes": [
+        1
+      ],
+      "k": 1,
+      "lac_bound": 1,
+      "satisfies_lac": true
+    },
+    {
+      "Delta": 2,
+      "E": 4,
+      "V": 4,
+      "forest_sizes": [
+        3,
+        1
+      ],
+      "k": 2,
+      "lac_bound": 2,
+      "satisfies_lac": true
+    },
+    {
+      "Delta": 3,
+      "E": 12,
+      "V": 8,
+      "forest_sizes": [
+        7,
+        5
+      ],
+      "k": 2,
+      "lac_bound": 2,
+      "satisfies_lac": true
+    },
+    {
+      "Delta": 4,
+      "E": 32,
+      "V": 16,
+      "forest_sizes": [
+        9,
+        12,
+        11
+      ],
+      "k": 3,
+      "lac_bound": 3,
+      "satisfies_lac": true
+    }
+  ],
+  "q5_E": 80,
+  "q5_V": 32,
+  "q5_lower_bound": 3
+}

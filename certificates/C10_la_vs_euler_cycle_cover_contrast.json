@@ -1,0 +1,67 @@
+{
+  "rows": [
+    {
+      "3col": true,
+      "E": 6,
+      "graph": "K4",
+      "la": 2,
+      "la_excess": 0,
+      "scc": 8,
+      "scc_min_layers": 2
+    },
+    {
+      "3col": true,
+      "E": 9,
+      "graph": "K3,3",
+      "la": 2,
+      "la_excess": 0,
+      "scc": 12,
+      "scc_min_layers": 2
+    },
+    {
+      "3col": true,
+      "E": 12,
+      "graph": "Q3",
+      "la": 2,
+      "la_excess": 0,
+      "scc": 16,
+      "scc_min_layers": 2
+    },
+    {
+      "3col": false,
+      "E": 15,
+      "graph": "Petersen",
+      "la": 2,
+      "la_excess": 0,
+      "scc": 21,
+      "scc_min_layers": 4
+    },
+    {
+      "3col": false,
+      "E": 18,
+      "graph": "Tietze_J3",
+      "la": 2,
+      "la_excess": 0,
+      "scc": 24,
+      "scc_min_layers": 4
+    },
+    {
+      "3col": false,
+      "E": 27,
+      "graph": "Blanusa_1",
+      "la": 2,
+      "la_excess": 0,
+      "scc": 36,
+      "scc_min_layers": 4
+    },
+    {
+      "3col": false,
+      "E": 30,
+      "graph": "Flower_J5",
+      "la": 2,
+      "la_excess": 0,
+      "scc": 40,
+      "scc_min_layers": 4
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "max_gap_on_k1_9": 4,
+  "rows": [
+    {
+      "Delta": 3,
+      "E": 6,
+      "V": 4,
+      "arboricity": 2,
+      "graph": "K4",
+      "la": 2,
+      "ratio_exact": "2"
+    },
+    {
+      "Delta": 5,
+      "E": 15,
+      "V": 6,
+      "arboricity": 3,
+      "graph": "K6",
+      "la": 3,
+      "ratio_exact": "3"
+    },
+    {
+      "Delta": 7,
+      "E": 28,
+      "V": 8,
+      "arboricity": 4,
+      "graph": "K8",
+      "la": 4,
+      "ratio_exact": "4"
+    },
+    {
+      "Delta": 4,
+      "E": 16,
+      "V": 8,
+      "arboricity": 3,
+      "graph": "K4,4",
+      "la": 3,
+      "ratio_exact": "16/7"
+    },
+    {
+      "Delta": 5,
+      "E": 25,
+      "V": 10,
+      "arboricity": 3,
+      "graph": "K5,5",
+      "la": 3,
+      "ratio_exact": "25/9"
+    },
+    {
+      "Delta": 5,
+      "E": 40,
+      "V": 16,
+      "arboricity": 3,
+      "graph": "Clebsch",
+      "la": 3,
+      "ratio_exact": "8/3"
+    },
+    {
+      "Delta": 5,
+      "E": 5,
+      "V": 6,
+      "arboricity": 1,
+      "graph": "Star_K1_5",
+      "la": 3,
+      "ratio_exact": "1"
+    },
+    {
+      "Delta": 9,
+      "E": 9,
+      "V": 10,
+      "arboricity": 1,
+      "graph": "Star_K1_9",
+      "la": 5,
+      "ratio_exact": "1"
+    }
+  ]
+}

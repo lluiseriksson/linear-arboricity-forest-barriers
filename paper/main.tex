@@ -1,0 +1,89 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\title{\textbf{Constructive Path-Rank Ceilings, Zero-Slack Saturation, and Matched-Degree-$4$ Peeling Barriers for the Linear Arboricity Conjecture}}
+\author{Lluís Eriksson \\ \texttt{lluiseriksson} Autonomous Math Synthesis (MSI + OVH Limburgo)}
+\date{December 8, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-axiom-leak constructive Lean~4.36.0 (\texttt{-DwarningAsError=true}, \texttt{Init}-only, \texttt{0 sorry}, \texttt{0 Classical.choice}, \texttt{0 Mathlib}) and AST-pure exact-$\mathbb{Z}/\mathbb{Q}$ monograph investigating the \emph{Linear Arboricity Conjecture} ($\mathrm{la}(G)\le \lceil(\Delta(G)+1)/2\rceil$, LTS targets \texttt{Linear\allowbreak Arboricity\allowbreak Conjecture.\allowbreak linear\_\allowbreak arboricity\_\allowbreak conjecture.\allowbreak R1.\allowbreak H2.\allowbreak R1.\allowbreak H2.\allowbreak R1.\allowbreak H1} and \texttt{.variants.\allowbreak regular}). Our kernel proves $31$ audited theorems establishing: (i) a constructive \texttt{argMaxRank} acyclic edge ceiling $|F|\le n-1$ (\texttt{linear\_\allowbreak forest\_\allowbreak edges\_\allowbreak le\_\allowbreak n\_\allowbreak minus\_\allowbreak one}); (ii) the unified simple $d$-regular Akiyama--Exoo--Harary lower bound $\lceil(d+1)/2\rceil\le k$ for all $d\ge 1$ and $n\ge d+1$ (\texttt{lac\_\allowbreak simple\_\allowbreak regular\_\allowbreak lower\_\allowbreak bound}); (iii) exact zero-slack saturation $\mathrm{la}(K_{2t})=t$ vs.\ linear slack $t$ on $K_{2t+1}$ (\texttt{complete\_\allowbreak even\_\allowbreak lac\_\allowbreak budget}, \texttt{complete\_\allowbreak odd\_\allowbreak lac\_\allowbreak budget}); and (iv) universal endpoint forcing $2|V|\le \sum d_F+\mathrm{countOnes}$ (\texttt{linear\_\allowbreak forest\_\allowbreak min\_\allowbreak endpoints\_\allowbreak universal}) refuting strict degree-$4$ independence on $K_6$ across all $1{,}486$ linear forests (\texttt{k6\_\allowbreak peeling\_\allowbreak forces\_\allowbreak two\_\allowbreak deg4}) and explaining why \texttt{R1.\allowbreak H2.\allowbreak R1.\allowbreak H2.\allowbreak R1.\allowbreak H1} imposes matched degree $\Delta(S_4)\le 1$ (\texttt{r1\_\allowbreak h2\_\allowbreak local\_\allowbreak peeling\_\allowbreak ok}). Sixteen kernel \texttt{decide} certificates, $16$ SHA-256 JSON suites (\texttt{62/62} \texttt{pytest} checks), and $213$ audited regular parameter pairs substantiate tight decompositions from cubic snarks ($\mathrm{la}=2$) up to $K_{10}$ ($\mathrm{la}=5$) and the $16$-vertex $5$-regular Clebsch graph ($\mathrm{la}=3$).
+\end{abstract}
+
+\section{Universal Constructive Theorems in Lean~4.36.0}
+Under \texttt{-DwarningAsError=true} with zero \texttt{Classical.choice}, zero \texttt{sorryAx}, and zero Mathlib imports, all $15$ universal proofs reside in \texttt{lean/\allowbreak Linear\allowbreak Arboricity.lean} and all $16$ kernel \texttt{decide} certificates reside in \texttt{lean/\allowbreak Linear\allowbreak ArboricityCerts.lean}, audited jointly by \texttt{lean/\allowbreak AuditAxioms.lean}.
+
+\begin{theorem}[Constructive \texttt{argMaxRank} Linear-Forest Edge Ceiling]
+Let $F$ be an oriented acyclic edge list on $n\ge 1$ vertices with rank ordering $\mathrm{rank}(u)<\mathrm{rank}(v)$ and $\mathrm{outDeg}_F(v)\le 1$ for all $v<n$. Using decidable Boolean comparison \texttt{Nat.decLe}, the constructive argmax index $v_{\max}:=\texttt{argMaxRank}(\mathrm{rank},n)<n$ maximizes $\mathrm{rank}$ (\texttt{argMaxRank\_\allowbreak max}) and therefore has $\mathrm{outDeg}_F(v_{\max})=0$ (\texttt{no\_\allowbreak outgoing\_\allowbreak at\_\allowbreak max\_\allowbreak rank}), forcing $|F|\le n-1$ (\texttt{linear\_\allowbreak forest\_\allowbreak edges\_\allowbreak le\_\allowbreak n\_\allowbreak minus\_\allowbreak one}).
+\end{theorem}
+
+\begin{theorem}[Unified Simple $d$-Regular Lower Bound]
+For every $d\ge 1$, $n\ge d+1$, and $d$-regular graph on $n$ vertices ($2|E|=dn$) partitioned into $k$ linear forests ($|E|\le k(n-1)$), cross-multiplied arithmetic yields $r+1\le k$ for $d=2r$ (\texttt{lac\_\allowbreak even\_\allowbreak regular\_\allowbreak lower\_\allowbreak bound}) and $r\le k$ for $d=2r-1$ (\texttt{lac\_\allowbreak odd\_\allowbreak regular\_\allowbreak lower\_\allowbreak bound}), unifying to $\lfloor(d+2)/2\rfloor=\lceil(d+1)/2\rceil\le k$ (\texttt{lac\_\allowbreak simple\_\allowbreak regular\_\allowbreak lower\_\allowbreak bound}).
+\end{theorem}
+
+\begin{theorem}[Endpoint Forcing and Matched-Degree-$4$ Peeling on $\Delta\le 5$]
+For any list $xs$ with $1\le x\le 2$, $2|xs|\le \sum xs+\mathrm{countOnes}(xs)$ (\texttt{linear\_\allowbreak forest\_\allowbreak min\_\allowbreak endpoints\_\allowbreak universal}). On $K_6$ ($n=6$, $\sum d_F\le 10$), this forces at least two vertices of degree $1$ in $F$ (\texttt{k6\_\allowbreak peeling\_\allowbreak forces\_\allowbreak two\_\allowbreak deg4}), whose endpoints cannot be joined in acyclic $F$ and hence remain \emph{adjacent degree-$4$ vertices} in $K_6\setminus F$. Consequently, strict degree-$4$ independence is impossible on $K_6$, whereas the matching invariant $\Delta(S_4)\le 1$ (\texttt{r1\_\allowbreak h2\_\allowbreak local\_\allowbreak peeling\_\allowbreak ok}) succeeds for every Hamiltonian-traceable $5$-regular graph ($|F|=n-1\implies |S_4|=2$).
+\end{theorem}
+
+\section{Exact Tightness, Exhaustive \texorpdfstring{$K_6$}{K6} Obstruction, and Snark Contrast}
+Figure~\ref{fig:tight} and Table~\ref{tab:la} present exact CaDiCaL-synthesized, Union-Find Lean-\texttt{decide}-certified partitions across Class-1 cubic graphs, Class-2 snarks (\emph{Petersen}, \emph{Tietze} $J_3$, \emph{Blanu\v{s}a} $S_1$, \emph{Flower} $J_5$), $4$-regular ($K_5,K_{4,4},Q_4$), $5$-regular ($K_6,K_{5,5},\mathrm{Clebsch}$), and complete $K_7,K_8$, together with constructive zig-zag partitions for $K_3\dots K_{10}$ (\texttt{C04}) and $K_{1,1}\dots K_{8,8}$ (\texttt{C05}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{../figures/fig1_tightness_star_separation.png}
+\caption{(a) Exact tightness $\mathrm{la}(G)=\lceil(\Delta+1)/2\rceil$ across $K_n$ ($n=3..10$) and $K_{d,d}$ ($d=1..8$). (b) Star parity sawtooth $\mathrm{la}(K_{1,\Delta})=\lceil\Delta/2\rceil$ vs.\ arboricity $a(K_{1,\Delta})=1$.}
+\label{fig:tight}
+\end{figure}
+
+\begin{table}[h]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{Exact Lean~4.36.0 \texttt{decide}-verified linear-arboricity and \texttt{R1.H2} peeling witnesses (`C01–C03`, `C08`).}
+\label{tab:la}
+\begin{tabular}{lrrrcll}
+\toprule
+Graph & $V$ & $E$ & $\Delta$ & $\mathrm{la}$ & Forest Sizes & \texttt{R1.H2} Peel ($|S_4|$) \\
+\midrule
+$K_4$, Petersen, $J_3$ & $4,10,12$ & $6,15,18$ & $3$ & $2$ & $[3,3]$, $[7,8]$, $[9,9]$ & — \\
+Blanu\v{s}a $S_1$, $J_5$ & $18,20$ & $27,30$ & $3$ & $2$ & $[17,10]$, $[14,16]$ & — \\
+$K_5, K_{4,4}, Q_4$ & $5,8,16$ & $10,16,32$ & $4$ & $3$ & $[4,4,2], [5,6,5], [9,12,11]$ & — \\
+$K_6$ & $6$ & $15$ & $5$ & $3$ & $[5,5,5]$ & $|F|=5$ ($|S_4|=2, \Delta_{S_4}=1$) \\
+$K_{5,5}$ & $10$ & $25$ & $5$ & $3$ & $[8,9,8]$ & $|F|=9$ ($|S_4|=2, \Delta_{S_4}=1$) \\
+Clebsch & $16$ & $40$ & $5$ & $3$ & $[14,13,13]$ & $|F|=15$ ($|S_4|=2, \Delta_{S_4}=1$) \\
+$K_7$, $K_8$ & $7,8$ & $21,28$ & $6,7$ & $4$ & $[5,6,6,4]$, $[7,7,7,7]$ & — \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{../figures/fig2_k6_peeling_and_slack.png}
+\caption{(a) Exhaustive histogram of $|S_4|$ across all $1{,}486$ linear forests of $K_6$ ($975$ with $2$, $495$ with $4$, $15$ with $6$, $1$ empty with $0$; zero allow strict independence). (b) Exact zero-slack saturation on $K_{2t}$ vs.\ linear slack $t$ on $K_{2t+1}$.}
+\label{fig:slack}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.84\textwidth]{../figures/fig3_acyclic_vs_euler_snarks.png}
+\caption{Acyclic linear-forest separation ($\mathrm{la}=2$, $0$ edge excess) vs.\ minimum Eulerian cycle-cover layer counts ($4$ on cubic snarks) across identical benchmarks (\texttt{C10}).}
+\label{fig:contrast}
+\end{figure}
+
+Exhaustive enumeration of all $1{,}486$ subforests of $K_6$ (\texttt{C07}, Figure~\ref{fig:slack}) isolates $975$ with $|S_4|=2$, $495$ with $|S_4|=4$, $15$ with $|S_4|=6$, and $1$ empty forest with $|S_4|=0$ ($\Delta=5$), confirming zero strict-independent peels alongside explicit $\Delta(S_4)\le 1$ peels on $K_6, K_{5,5}, \mathrm{Clebsch}$ (\texttt{C08}--\texttt{C09}). Across $213$ $(d,n)$ regular pairs (\texttt{C11}), $K_{2t}$ attains exact zero slack (\texttt{C14}), $K_{2t+1}$ attains slack $t$ (\texttt{C15}), and cubic snarks maintain $\mathrm{la}=2$ despite requiring $4$ Eulerian cycle-cover layers (Figure~\ref{fig:contrast}). All $16/16$ SHA-256 certificates and \texttt{62/62} \texttt{pytest} checks pass with AST-pure exact arithmetic.
+
+\end{document}

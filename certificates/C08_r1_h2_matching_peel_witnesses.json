@@ -1,0 +1,46 @@
+{
+  "items": [
+    {
+      "V": 6,
+      "deg4_count": 2,
+      "deg4_induced_max_deg": 1,
+      "deg4_pairs": [
+        [
+          0,
+          1
+        ]
+      ],
+      "graph": "K6",
+      "max_rem_deg": 4,
+      "peel_len": 5
+    },
+    {
+      "V": 10,
+      "deg4_count": 2,
+      "deg4_induced_max_deg": 1,
+      "deg4_pairs": [
+        [
+          4,
+          9
+        ]
+      ],
+      "graph": "K5_5",
+      "max_rem_deg": 4,
+      "peel_len": 9
+    },
+    {
+      "V": 16,
+      "deg4_count": 2,
+      "deg4_induced_max_deg": 1,
+      "deg4_pairs": [
+        [
+          10,
+          11
+        ]
+      ],
+      "graph": "Clebsch",
+      "max_rem_deg": 4,
+      "peel_len": 15
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "ast_purity": {
+    "ast_div": 0,
+    "float_calls": 0,
+    "float_literals": 0
+  },
+  "certificate_count": 16,
+  "files": {
+    "C01_cubic_snarks_la2.json": {
+      "bytes": 1486,
+      "sha256": "6b7f720ba6006dc1b6f536f4bfd807c29c8c0ea2299363577f9c55b5784af71e"
+    },
+    "C02_quartic_d4_regular_la3.json": {
+      "bytes": 1005,
+      "sha256": "e7994154d5ba8d1a2ce087ccc39f081c8c41ccbb47450543b9723113d2c5831e"
+    },
+    "C03_quintic_d5_regular_la3.json": {
+      "bytes": 629,
+      "sha256": "b7a09dbfea47e18a6bfbf76b28029424b0de34c76f05a5c76068f038fd516e65"
+    },
+    "C04_complete_graphs_k3_to_k10.json": {
+      "bytes": 1595,
+      "sha256": "f56ebf4316cfd827aec4f4e690d91a5df444bcc78c8c5a6a976dfc54782ffdfb"
+    },
+    "C05_complete_bipartite_k_dd.json": {
+      "bytes": 1564,
+      "sha256": "c873a2a99566d9c6edda397d2993160e30b22ef4d12e46f86ba41d7b47bad5f6"
+    },
+    "C06_hypercube_family.json": {
+      "bytes": 787,
+      "sha256": "85ae6969d14faaaa3797c445ae17696961d00e27645f5f4f76c4566f6a4be9eb"
+    },
+    "C07_k6_deg4_anti_adjacency_obstruction.json": {
+      "bytes": 178,
+      "sha256": "7b49b60e5a1888683e3e30c509f0c582ac3eef24e7fec58bb1b7b56a251e7016"
+    },
+    "C08_r1_h2_matching_peel_witnesses.json": {
+      "bytes": 704,
+      "sha256": "27ad9fcbcf5e123948f111b37702c3d29ac98c44e811b8dcac247d20258210ba"
+    },
+    "C09_hamiltonian_path_peeling_law.json": {
+      "bytes": 728,
+      "sha256": "90c78b9d0b7a1c829b7a97c5bb94282f1b643afac37829610806fb5dd6edd8b8"
+    },
+    "C10_la_vs_euler_cycle_cover_contrast.json": {
+      "bytes": 1092,
+      "sha256": "da1f0412a1b583a2af4bbae6130ad4ba39657b8aba57bac9b8ac17eee35adfc6"
+    },
+    "C11_universal_regular_lower_bound_sweep.json": {
+      "bytes": 106,
+      "sha256": "1b400ff1c1587a12f1e7be2999b86154cc2f802d5756e958f8d3f97cd4f3c5ee"
+    },
+    "C12_star_parity_separation.json": {
+      "bytes": 990,
+      "sha256": "46dc56767ffaddaf68e82ebda0c221abb7bf8b9c845157e48bb6e82b2c33430b"
+    },
+    "C13_bipartite_slack_census.json": {
+      "bytes": 775,
+      "sha256": "34f571889724f94df9ddf480aa45186d741a013b625ff7502134d4ac3e05ebd1"
+    },
+    "C14_even_complete_zero_slack_saturation.json": {
+      "bytes": 886,
+      "sha256": "0ea6452a4f3e37c639ae730509977754f773d15bcaae363d146d17b1266ebca9"
+    },
+    "C15_odd_complete_exact_slack_t.json": {
+      "bytes": 735,
+      "sha256": "37ff29c10dffa24de4f15b9ad5be530500b242932795e84dd89669deebae2a79"
+    },
+    "C16_arboricity_vs_linear_arboricity_gap.json": {
+      "bytes": 1226,
+      "sha256": "b652cbadec6a794014fbf11347dc6f7d32c737310e9990273ab5e823e261645e"
+    }
+  },
+  "project": "linear-arboricity-forest-barriers"
+}

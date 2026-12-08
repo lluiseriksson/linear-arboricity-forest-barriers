@@ -1,0 +1,9 @@
+{
+  "all_forced": true,
+  "checked_regular_pairs": 213,
+  "d_range": [
+    1,
+    12
+  ],
+  "n_max": 30
+}

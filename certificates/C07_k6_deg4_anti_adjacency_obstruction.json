@@ -1,0 +1,10 @@
+{
+  "deg4_vertex_count_histogram": {
+    "0": 1,
+    "2": 975,
+    "4": 495,
+    "6": 15
+  },
+  "k6_linear_forests_exhaustive": 1486,
+  "strict_independent_deg4_exists": false
+}
